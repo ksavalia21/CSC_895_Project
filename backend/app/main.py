@@ -12,7 +12,7 @@ from app.core.logging import setup_logging, logger
 from app.db.session import engine, Base
 
 # Import API routers
-from app.api.v1 import materials, submissions
+from app.api.v1 import materials, submissions, grading
 
 
 @asynccontextmanager
@@ -115,6 +115,12 @@ app.include_router(
     submissions.router,
     prefix=f"{settings.api_prefix}/submissions",
     tags=["submissions"]
+)
+
+app.include_router(
+    grading.router,
+    prefix=f"{settings.api_prefix}/grading",
+    tags=["grading"]
 )
 
 # Additional routers to be implemented
