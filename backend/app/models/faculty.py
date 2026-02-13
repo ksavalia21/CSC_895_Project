@@ -28,7 +28,7 @@ class Faculty(Base):
     is_active = Column(Boolean, default=True, nullable=False)
     
     # Relationships
-    courses = relationship("Course", back_populates="faculty", cascade="all, delete-orphan")
+    sections = relationship("Section", back_populates="faculty", cascade="all, delete-orphan")
     
     def __repr__(self):
         return f"<Faculty(id={self.id}, name={self.first_name} {self.last_name}, email={self.email})>"

@@ -10,7 +10,9 @@ from app.models.base import Base
 from app.models.faculty import Faculty
 from app.models.student import Student
 from app.models.course import Course
+from app.models.section import Section
 from app.models.enrollment import Enrollment
+from app.models.rubric import Rubric
 from app.models.assignment import Assignment
 from app.models.material import Material
 from app.models.submission import Submission
@@ -23,7 +25,9 @@ __all__ = [
     "Faculty",
     "Student",
     "Course",
+    "Section",
     "Enrollment",
+    "Rubric",
     "Assignment",
     "Material",
     "Submission",

@@ -3,10 +3,28 @@ Configuration module for the AI Homework Grading System.
 Loads environment variables and provides application settings.
 """
 
+import os
+from pathlib import Path
 from functools import lru_cache
 from typing import List, Optional
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from pydantic import Field, validator
+from pydantic import Field
+
+
+def find_env_file():
+    """Find .env file in project root."""
+    # Try current directory first
+    if os.path.exists(".env"):
+        return ".env"
+    # Try parent directory (when running from backend/)
+    if os.path.exists("../.env"):
+        return "../.env"
+    # Try project root
+    project_root = Path(__file__).parent.parent.parent
+    env_path = project_root / ".env"
+    if env_path.exists():
+        return str(env_path)
+    return ".env"  # Default fallback
 
 
 class Settings(BaseSettings):
@@ -130,7 +148,7 @@ class Settings(BaseSettings):
     
     # Pydantic v2 configuration
     model_config = SettingsConfigDict(
-        env_file="../.env",  # Look for .env in parent directory
+        env_file=find_env_file(),
         env_file_encoding="utf-8",
         case_sensitive=False,
         extra="ignore"
