@@ -11,8 +11,8 @@ from app.config import settings
 from app.core.logging import setup_logging, logger
 from app.db.session import engine, Base
 
-# Import API routers (will be implemented)
-# from app.api.v1 import courses, assignments, submissions, grading, materials, feedback
+# Import API routers
+from app.api.v1 import materials, submissions
 
 
 @asynccontextmanager
@@ -102,9 +102,22 @@ async def api_root():
 
 
 # =============================================================================
-# INCLUDE API ROUTERS (to be implemented)
+# INCLUDE API ROUTERS
 # =============================================================================
 
+app.include_router(
+    materials.router,
+    prefix=f"{settings.api_prefix}/materials",
+    tags=["materials"]
+)
+
+app.include_router(
+    submissions.router,
+    prefix=f"{settings.api_prefix}/submissions",
+    tags=["submissions"]
+)
+
+# Additional routers to be implemented
 # app.include_router(
 #     courses.router,
 #     prefix=f"{settings.api_prefix}/courses",
@@ -115,30 +128,6 @@ async def api_root():
 #     assignments.router,
 #     prefix=f"{settings.api_prefix}/assignments",
 #     tags=["assignments"]
-# )
-
-# app.include_router(
-#     submissions.router,
-#     prefix=f"{settings.api_prefix}/submissions",
-#     tags=["submissions"]
-# )
-
-# app.include_router(
-#     materials.router,
-#     prefix=f"{settings.api_prefix}/materials",
-#     tags=["materials"]
-# )
-
-# app.include_router(
-#     grading.router,
-#     prefix=f"{settings.api_prefix}/grading",
-#     tags=["grading"]
-# )
-
-# app.include_router(
-#     feedback.router,
-#     prefix=f"{settings.api_prefix}/feedback",
-#     tags=["feedback"]
 # )
 
 
