@@ -74,6 +74,14 @@ def seed_realistic_data():
                 department="Computer Science",
                 is_active=True
             ),
+            Faculty(
+                first_name="Timothy",
+                last_name="Sun",
+                email="timothy@sfsu.edu",
+                sfsu_id="FAC004",
+                department="Computer Science",
+                is_active=True
+            ),
         ]
         
         db.add_all(faculty_members)
@@ -110,6 +118,14 @@ def seed_realistic_data():
                 description="Fundamental concepts and techniques in machine learning, including supervised and unsupervised learning.",
                 department="Computer Science",
                 prerequisites="CSC 413, MATH 227",
+                is_active=True
+            ),
+            Course(
+                course_code="CSC 810",
+                course_name="Analysis of Algorithms II",
+                description="Advanced algorithms and their analysis, including dynamic programming, greedy algorithms, and graph algorithms.",
+                department="Computer Science",
+                prerequisites="CSC 410",
                 is_active=True
             ),
         ]
@@ -229,6 +245,20 @@ def seed_realistic_data():
                 vector_store_collection_id=f"csc600_02_spring2026",
                 is_active=True
             ),
+            Section(
+                course_id=courses[3].id,
+                faculty_id=faculty_members[3].id,
+                section_number="01",
+                semester="Spring",
+                year=2026,
+                days_of_week="TTh",
+                start_time=time(17, 0),  # 5:00 PM
+                end_time=time(18, 30),   # 6:30 PM
+                location="Thornton Hall 804",
+                max_students=20,
+                vector_store_collection_id=f"csc810_01_spring2026",
+                is_active=True
+            ),
         ]
         
         db.add_all(sections)
@@ -292,6 +322,11 @@ def seed_realistic_data():
         # CSC 600-01: 7 students
         for student in students[:7]:
             enrollments.append(Enrollment(student_id=student.id, section_id=sections[5].id, status="active"))
+            enrollment_count += 1
+
+        # CSC 810-01: 4 students
+        for student in students[:4]:
+            enrollments.append(Enrollment(student_id=student.id, section_id=sections[6].id, status="active"))
             enrollment_count += 1
         
         db.add_all(enrollments)
@@ -394,6 +429,46 @@ def seed_realistic_data():
             is_active=True,
             is_default=True
         )
+
+        rubric_810 = Rubric(
+            section_id=sections[6].id,
+            rubric_name="Analysis of Algorithms II Assignment Rubric",
+            description="Rubric for analysis of algorithms II assignments",
+            criteria={
+                "categories": [
+                    {
+                        "name": "Correctness",
+                        "weight": 40,
+                        "description": "Does the solution produce correct results?",
+                        "criteria": ["All test cases pass", "Edge cases handled", "Proper error handling"]
+                    },
+                    {
+                        "name": "Algorithm Efficiency",
+                        "weight": 30,
+                        "description": "Is the algorithm efficient?",
+                        "criteria": ["Time complexity considered", "Space complexity optimized"]
+                    },
+                    {
+                        "name": "Documentation",
+                        "weight": 20,
+                        "description": "Is the submission well-documented?",
+                        "criteria": ["README provided", "Comments explain logic", "Usage examples included"]
+                    }
+                ]
+            },
+            grading_instructions="""
+            Evaluate the analysis of algorithms II solution thoroughly. Focus on:
+            1. Correctness: Does it work as expected?
+            2. Algorithm efficiency: Is it efficient?
+            3. Documentation: Can someone understand and use it?
+
+            Be fair but thorough. Provide specific examples of what worked well
+            and what needs improvement.
+            """,
+            max_score=100.0,
+            is_active=True,
+            is_default=True
+        )
         
         db.add_all([rubric_895_01, rubric_667])
         db.flush()
@@ -441,6 +516,19 @@ def seed_realistic_data():
                 max_score=100.0,
                 due_date=datetime.utcnow() + timedelta(days=28),
                 late_submission_allowed=False,
+                is_published=True,
+                is_active=True
+            ),
+
+            Assignment(
+                section_id=sections[6].id,
+                rubric_id=rubric_810.id,
+                title="Homework 1: Analysis of Algorithms II",
+                description="Analyze the efficiency of the given algorithm.",
+                max_score=100.0,
+                due_date=datetime.utcnow() + timedelta(days=14),
+                late_submission_allowed=True,
+                late_penalty_percent=10.0,
                 is_published=True,
                 is_active=True
             ),

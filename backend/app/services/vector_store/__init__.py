@@ -68,10 +68,11 @@ class VectorStoreService:
             embeddings = []
             
             # Gemini API for embeddings
+            # Correct model name: gemini-embedding-001 (not embedding-001 or text-embedding-004)
             for text in texts:
-                # Use Gemini's embedding model
+                # Use the correct Gemini embedding model
                 result = genai.embed_content(
-                    model="models/embedding-001",
+                    model="models/gemini-embedding-001",  # Correct model name
                     content=text,
                     task_type="retrieval_document"
                 )
