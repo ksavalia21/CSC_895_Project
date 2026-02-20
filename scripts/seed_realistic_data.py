@@ -45,43 +45,58 @@ def seed_realistic_data():
         logger.info("=" * 80)
         
         # =====================================================================
-        # CREATE FACULTY
+        # CREATE FACULTY (SF State CS Department - https://cs.sfsu.edu/people)
         # =====================================================================
         logger.info("\n[1/7] Creating faculty members...")
         
+        # Real SF State CS faculty: Leadership, Faculty, Adjunct, Lecturers.
+        # First four are used for section assignments below (CSC 895, 667, 600, 810).
         faculty_members = [
-            Faculty(
-                first_name="Jane",
-                last_name="Smith",
-                email="jsmith@sfsu.edu",
-                sfsu_id="FAC001",
-                department="Computer Science",
-                is_active=True
-            ),
-            Faculty(
-                first_name="Michael",
-                last_name="Chen",
-                email="mchen@sfsu.edu",
-                sfsu_id="FAC002",
-                department="Computer Science",
-                is_active=True
-            ),
-            Faculty(
-                first_name="Sarah",
-                last_name="Johnson",
-                email="sjohnson@sfsu.edu",
-                sfsu_id="FAC003",
-                department="Computer Science",
-                is_active=True
-            ),
-            Faculty(
-                first_name="Timothy",
-                last_name="Sun",
-                email="timothy@sfsu.edu",
-                sfsu_id="FAC004",
-                department="Computer Science",
-                is_active=True
-            ),
+            # Leadership & Faculty (first four used for seeded sections)
+            Faculty(first_name="Timothy", last_name="Sun", email="timothysun@sfsu.edu", sfsu_id="FAC001", department="Computer Science", is_active=True),
+            Faculty(first_name="Qun", last_name="Wang", email="qunwang@sfsu.edu", sfsu_id="FAC002", department="Computer Science", is_active=True),
+            Faculty(first_name="Hui", last_name="Yang", email="huiyang@sfsu.edu", sfsu_id="FAC003", department="Computer Science", is_active=True),
+            Faculty(first_name="Kaz", last_name="Okada", email="kazokada@sfsu.edu", sfsu_id="FAC004", department="Computer Science", is_active=True),
+            # Department leadership
+            Faculty(first_name="Arno", last_name="Puder", email="arno@sfsu.edu", sfsu_id="FAC005", department="Computer Science", is_active=True),
+            Faculty(first_name="Anagha", last_name="Kulkarni", email="ak@sfsu.edu", sfsu_id="FAC006", department="Computer Science", is_active=True),
+            # Faculty
+            Faculty(first_name="Akila", last_name="de Silva", email="desilva@sfsu.edu", sfsu_id="FAC007", department="Computer Science", is_active=True),
+            Faculty(first_name="Jingyi", last_name="Wang", email="jingyiwang@sfsu.edu", sfsu_id="FAC008", department="Computer Science", is_active=True),
+            Faculty(first_name="Jozo", last_name="Dujmovic", email="jozo@sfsu.edu", sfsu_id="FAC009", department="Computer Science", is_active=True),
+            Faculty(first_name="Sanika", last_name="Doolani", email="sanikadoolani@sfsu.edu", sfsu_id="FAC010", department="Computer Science", is_active=True),
+            Faculty(first_name="Sara", last_name="El Alaoui", email="selalaoui@sfsu.edu", sfsu_id="FAC011", department="Computer Science", is_active=True),
+            Faculty(first_name="Shah Rukh", last_name="Humayoun", email="humayoun@sfsu.edu", sfsu_id="FAC012", department="Computer Science", is_active=True),
+            Faculty(first_name="Tracy", last_name="Chen", email="tracychen@sfsu.edu", sfsu_id="FAC013", department="Computer Science", is_active=True),
+            Faculty(first_name="Wes", last_name="Bethel", email="ewbethel@sfsu.edu", sfsu_id="FAC014", department="Computer Science", is_active=True),
+            Faculty(first_name="Zainab", last_name="Agha", email="zainabagha@sfsu.edu", sfsu_id="FAC015", department="Computer Science", is_active=True),
+            # Faculty on leave
+            Faculty(first_name="Isabel", last_name="Song", email="hjsong@sfsu.edu", sfsu_id="FAC016", department="Computer Science", is_active=False),
+            # Adjunct / Lecturers
+            Faculty(first_name="Julia", last_name="Cluceru", email="cluceru@sfsu.edu", sfsu_id="FAC017", department="Computer Science", is_active=True),
+            Faculty(first_name="Robert", last_name="Mateescu", email="mateescu@sfsu.edu", sfsu_id="FAC018", department="Computer Science", is_active=True),
+            Faculty(first_name="Abdur", last_name="Sikder", email="abdur@sfsu.edu", sfsu_id="FAC019", department="Computer Science", is_active=True),
+            Faculty(first_name="Andrew", last_name="Scott", email="ats@sfsu.edu", sfsu_id="FAC020", department="Computer Science", is_active=True),
+            Faculty(first_name="Anthony", last_name="Souza", email="ajsouza@sfsu.edu", sfsu_id="FAC021", department="Computer Science", is_active=True),
+            Faculty(first_name="Brian", last_name="Parra", email="brianparra@sfsu.edu", sfsu_id="FAC022", department="Computer Science", is_active=True),
+            Faculty(first_name="Daniel", last_name="Tomasevich", email="dtomas@sfsu.edu", sfsu_id="FAC023", department="Computer Science", is_active=True),
+            Faculty(first_name="Dragutin", last_name="Petkovic", email="petkovic@sfsu.edu", sfsu_id="FAC024", department="Computer Science", is_active=True),
+            Faculty(first_name="Duc", last_name="Ta", email="dta@sfsu.edu", sfsu_id="FAC025", department="Computer Science", is_active=True),
+            Faculty(first_name="Henry", last_name="Villar", email="jvillar@mail.sfsu.edu", sfsu_id="FAC026", department="Computer Science", is_active=True),
+            Faculty(first_name="Hugh", last_name="Hui", email="hhui@sfsu.edu", sfsu_id="FAC027", department="Computer Science", is_active=True),
+            Faculty(first_name="Ivan", last_name="Corneillet", email="ivan@sfsu.edu", sfsu_id="FAC028", department="Computer Science", is_active=True),
+            Faculty(first_name="Jennifer", last_name="Nelson", email="kerekesj@sfsu.edu", sfsu_id="FAC029", department="Computer Science", is_active=True),
+            Faculty(first_name="John", last_name="Roberts", email="jrob@sfsu.edu", sfsu_id="FAC030", department="Computer Science", is_active=True),
+            Faculty(first_name="Jose", last_name="Ortiz-Costa", email="jortizco@sfsu.edu", sfsu_id="FAC031", department="Computer Science", is_active=True),
+            Faculty(first_name="Joseph", last_name="Hui", email="jhui@sfsu.edu", sfsu_id="FAC032", department="Computer Science", is_active=True),
+            Faculty(first_name="Karun", last_name="Mehta", email="kmehta@sfsu.edu", sfsu_id="FAC033", department="Computer Science", is_active=True),
+            Faculty(first_name="Kimbrough", last_name="Moore", email="amoore8@sfsu.edu", sfsu_id="FAC034", department="Computer Science", is_active=True),
+            Faculty(first_name="Mark", last_name="Davis", email="markkdavis@sfsu.edu", sfsu_id="FAC035", department="Computer Science", is_active=True),
+            Faculty(first_name="Matt", last_name="Pico", email="mpico@sfsu.edu", sfsu_id="FAC036", department="Computer Science", is_active=True),
+            Faculty(first_name="Michael", last_name="Savvides", email="msavvides@sfsu.edu", sfsu_id="FAC037", department="Computer Science", is_active=True),
+            Faculty(first_name="Nina", last_name="Mir", email="nina@sfsu.edu", sfsu_id="FAC038", department="Computer Science", is_active=True),
+            Faculty(first_name="Robert", last_name="Bierman", email="bierman@sfsu.edu", sfsu_id="FAC039", department="Computer Science", is_active=True),
+            Faculty(first_name="William", last_name="Hsu", email="whsu@sfsu.edu", sfsu_id="FAC040", department="Computer Science", is_active=True),
         ]
         
         db.add_all(faculty_members)

@@ -59,6 +59,9 @@ data/chroma_db/*
 data/logs/*
 !data/logs/.gitkeep
 
+# Backend uploads and generated data (do not track when pushing to GitHub)
+backend/data/
+
 # Database
 *.db
 *.sqlite3
