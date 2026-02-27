@@ -3,10 +3,11 @@ Main grading service that orchestrates the grading process.
 """
 
 from typing import Dict, Optional
+from datetime import datetime
 from sqlalchemy.orm import Session
 from loguru import logger
 
-from app.models import Submission, Assignment, Section, Grade, Rubric
+from app.models import Submission, Assignment, Section, Grade, Rubric, TestFeedback
 from app.models.submission import SubmissionStatus
 from app.services.llm import gemini_client
 from app.services.rag import rag_service
@@ -96,8 +97,13 @@ class GradingService:
                 if rubric:
                     rubric_criteria = rubric.criteria
             
-            # 6. Get grading instructions
-            grading_instructions = assignment.grading_instructions or "Grade fairly and provide constructive feedback."
+            # 6. Get grading instructions (user-provided only; no hardcoded fallback)
+            grading_instructions = (assignment.grading_instructions or "").strip()
+            if not grading_instructions:
+                grading_instructions = (
+                    "Grade based on the provided course materials and homework context. "
+                    "Provide constructive feedback on correctness, completeness, and clarity."
+                )
             if custom_instructions:
                 grading_instructions += f"\n\nAdditional Instructions: {custom_instructions}"
             
@@ -187,6 +193,99 @@ class GradingService:
                 raise
         
         return ""
+    
+    def grade_test_only(
+        self,
+        assignment_id: int,
+        student_id: int,
+        file_content: bytes,
+        filename: str,
+        db: Session,
+    ) -> Dict:
+        """
+        Test-grade without creating submission. Overwrites test_feedback for (assignment_id, student_id).
+        """
+        import json
+        
+        assignment = db.query(Assignment).filter(Assignment.id == assignment_id).first()
+        if not assignment:
+            raise ValueError(f"Assignment {assignment_id} not found")
+        
+        section = db.query(Section).filter(Section.id == assignment.section_id).first()
+        if not section:
+            raise ValueError(f"Section {assignment.section_id} not found")
+        
+        # Extract text from PDF
+        result = self.doc_processor.process_pdf_bytes(
+            pdf_bytes=file_content,
+            filename=filename,
+            metadata={"assignment_id": assignment_id, "student_id": student_id}
+        )
+        submission_text = result.get("full_text", "")
+        if not submission_text:
+            raise ValueError("Could not extract text from PDF")
+        
+        # RAG context
+        context_chunks = []
+        if section.vector_store_collection_id:
+            rag_context = self.rag.build_grading_context(
+                submission_text=submission_text,
+                collection_name=section.vector_store_collection_id,
+                n_chunks=5
+            )
+            context_chunks = rag_context.get("chunks", [])
+        
+        rubric = None
+        rubric_criteria = None
+        if assignment.rubric_id:
+            rubric = db.query(Rubric).filter(Rubric.id == assignment.rubric_id).first()
+            if rubric:
+                rubric_criteria = rubric.criteria
+        
+        grading_instructions = (assignment.grading_instructions or "").strip()
+        if not grading_instructions:
+            grading_instructions = (
+                "Grade based on the provided materials and homework context. "
+                "Provide constructive feedback."
+            )
+        
+        grading_result = self.gemini.grade_submission(
+            submission_text=submission_text,
+            context_chunks=context_chunks,
+            grading_instructions=grading_instructions,
+            rubric_criteria=rubric_criteria,
+            max_score=assignment.max_score
+        )
+        
+        feedback_dict = {
+            "score": grading_result["score"],
+            "max_score": grading_result["max_score"],
+            "percentage": grading_result["percentage"],
+            "summary": grading_result["summary"],
+            "strengths": grading_result["strengths"],
+            "weaknesses": grading_result["weaknesses"],
+            "suggestions": grading_result["suggestions"],
+        }
+        feedback_json = json.dumps(feedback_dict)
+        
+        # Upsert test_feedback
+        existing = db.query(TestFeedback).filter(
+            TestFeedback.assignment_id == assignment_id,
+            TestFeedback.student_id == student_id
+        ).first()
+        if existing:
+            existing.feedback_json = feedback_json
+            existing.created_at = datetime.utcnow()
+        else:
+            tf = TestFeedback(
+                assignment_id=assignment_id,
+                student_id=student_id,
+                feedback_json=feedback_json
+            )
+            db.add(tf)
+        db.commit()
+        
+        return feedback_dict
 
 
 # Singleton instance

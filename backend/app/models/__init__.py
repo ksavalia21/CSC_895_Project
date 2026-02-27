@@ -18,6 +18,7 @@ from app.models.material import Material
 from app.models.submission import Submission
 from app.models.grade import Grade
 from app.models.feedback import Feedback
+from app.models.test_feedback import TestFeedback
 
 
 __all__ = [
@@ -33,4 +34,5 @@ __all__ = [
     "Submission",
     "Grade",
     "Feedback",
+    "TestFeedback",
 ]

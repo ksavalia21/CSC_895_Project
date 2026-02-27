@@ -22,6 +22,7 @@ class Assignment(Base):
     # Assignment Information
     title = Column(String(255), nullable=False)
     description = Column(Text, nullable=True)
+    questions_content = Column(Text, nullable=True)  # Homework questions (HTML/Markdown), visible to students
     
     # Section Association
     section_id = Column(Integer, ForeignKey("sections.id"), nullable=False, index=True)
@@ -36,7 +37,8 @@ class Assignment(Base):
     grading_instructions = Column(Text, nullable=True)
     max_score = Column(Float, default=100.0, nullable=False)
     
-    # Deadlines
+    # Deadlines & Release
+    release_at = Column(DateTime, nullable=False)  # When assignment becomes visible to students
     due_date = Column(DateTime, nullable=False)
     late_submission_allowed = Column(Boolean, default=False, nullable=False)
     late_penalty_percent = Column(Float, default=0.0, nullable=False)  # Penalty per day

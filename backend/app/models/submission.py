@@ -41,6 +41,9 @@ class Submission(Base):
     # Status
     status = Column(Enum(SubmissionStatus), default=SubmissionStatus.SUBMITTED, nullable=False)
     
+    # Last AI test feedback before submit (shown to professor when grading)
+    pre_submission_feedback = Column(Text, nullable=True)
+    
     # Relationships
     assignment = relationship("Assignment", back_populates="submissions")
     student = relationship("Student", back_populates="submissions")

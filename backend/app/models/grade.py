@@ -2,7 +2,7 @@
 Grade model representing grading results for submissions.
 """
 
-from sqlalchemy import Column, Integer, Float, Text, ForeignKey, JSON
+from sqlalchemy import Column, Integer, Float, Text, ForeignKey, JSON, Boolean
 from sqlalchemy.orm import relationship
 
 from app.models.base import Base
@@ -27,7 +27,11 @@ class Grade(Base):
     grading_criteria = Column(JSON, nullable=True)  # Structured grading breakdown
     ai_confidence = Column(Float, nullable=True)  # Confidence score from AI (0-1)
     
-    # Comments
+    # Professor feedback (when released to student)
+    professor_feedback = Column(Text, nullable=True)
+    is_released = Column(Boolean, default=False, nullable=False)
+    
+    # Comments (AI-generated, for professor reference)
     summary = Column(Text, nullable=True)  # Overall grading summary
     strengths = Column(Text, nullable=True)  # What was done well
     weaknesses = Column(Text, nullable=True)  # What needs improvement
