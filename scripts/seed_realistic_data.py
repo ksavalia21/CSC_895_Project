@@ -339,8 +339,8 @@ def seed_realistic_data():
             enrollments.append(Enrollment(student_id=student.id, section_id=sections[5].id, status="active"))
             enrollment_count += 1
 
-        # CSC 810-01: 4 students
-        for student in students[:4]:
+        # CSC 810-01 (8th section): 6 students — Alice, Bob, Carol, David, Emma, Frank
+        for student in students[:6]:
             enrollments.append(Enrollment(student_id=student.id, section_id=sections[6].id, status="active"))
             enrollment_count += 1
         
